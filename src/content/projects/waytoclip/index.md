@@ -6,7 +6,7 @@ projectType: "extension"
 supportedPlatforms: ["Linux (GNOME Shell)"]
 releaseMaturity: "stable"
 visibility: "public"
-featuredRank: 3
+featuredRank: 4
 editorialOrder: 3
 availability:
   status: "available"

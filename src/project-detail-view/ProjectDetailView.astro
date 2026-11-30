@@ -4,7 +4,7 @@ import { isTrialMaturity, maturityLabel, typeLabel } from '../projects/projectLa
 import { prepareProjectColor, prepareProjectTextColor } from '../projects/projectColor';
 import ProjectDownloads from './ProjectDownloads.astro';
 import ProjectGallery from './ProjectGallery.astro';
-import HanScanAvailability from './HanScanAvailability.astro';
+import StoreAvailability from './StoreAvailability.astro';
 
 interface Props {
   project: Project;
@@ -20,6 +20,7 @@ const { project, downloads, isCompactMedia = false, privacyHref, termsHref, isSi
 const hasBody = project.body.trim().length > 0;
 const { rawColor, readableAccent } = prepareProjectColor(project.projectColor);
 const headlineColor = prepareProjectTextColor(project.projectColor, project.slug);
+const storeLinks = project.links.filter((link) => link.kind === 'store');
 ---
 <main class="detail" id="main-content" data-project={project.slug} style={`--project-color: ${rawColor}; --project-accent: ${readableAccent}; ${headlineColor !== rawColor ? `--project-headline-color: ${headlineColor};` : ''}`}>
   <ProjectGallery gallery={project.gallery} isCompact={isCompactMedia} />
@@ -38,8 +39,8 @@ const headlineColor = prepareProjectTextColor(project.projectColor, project.slug
     {!isSimplified && <p class="availability">{project.publicationNote ?? project.availability.message}</p>}
   </header>
   <slot name="before-downloads" />
-  {project.slug === 'hanscan' ? (
-    <HanScanAvailability links={project.links}><slot /></HanScanAvailability>
+  {storeLinks.length > 0 ? (
+    <StoreAvailability links={storeLinks}><slot /></StoreAvailability>
   ) : <ProjectDownloads
     downloads={downloads}
     availabilityMessage={project.availability.message}

@@ -1,35 +1,69 @@
 project-color: "#6B9876"
-mobile-preview: [waytocook_import_recipe_1.jpg, waytocook_recipe_flow_1.jpg]
+mobile-preview: [0_waytocook-demo.mp4, 1_cooking_flow_phone_9_16.jpg]
 items:
-  - preview: waytocook_recipe_flow_1.jpg
-    text: "Scan a recipe. Let AI turn it into an easy-to-follow cooking flow."
+  - media: 0_waytocook-demo.mp4
+    kind: preview
+    poster: 0_waytocook-demo-poster.webp
+    width: 720
+    height: 1600
+    crop: { xStart: 0, xEnd: 1, yStart: 0.14, yEnd: 0.8738 }
+    alt: "Silent clip of importing a naan bread recipe from a URL, reviewing the text, generating the recipe, and saving its ingredient list and cooking flow."
+    text: "Turn any recipe into an easy-to-follow cooking flow"
+    highlighted-words: "any recipe, cooking flow"
 
-  - media: waytocook_recipe_flow_1.jpg
-    alt: "WayToCook's numbered cooking flow showing spaghetti and olive oil quantities directly above the first instruction."
+  - media: 1_cooking_flow_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.06133, yEnd: 0.97852 }
+    alt: "Naan Bread cooking flow with ingredients and quantities shown above each numbered instruction."
     text: "Ingredients and instructions, together at every step"
     highlighted-words: "Ingredients, instructions"
 
-  - media: waytocook_import_recipe_1.jpg
-    alt: "Import recipe screen with four recipe photos and options to add camera images, gallery images or PDF pages before scanning."
+  - media: 2_organize_recipies_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.0504, yEnd: 0.96875 }
+    alt: "Recipe book with an Italian collection and saved recipes for French Onion Soup, Chocolate Chip Cookies and Naan Bread."
+    text: "Keep your recipes organized in collections"
+    highlighted-words: "organized, collections"
+
+  - media: 3_import_from_image_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    alt: "Import recipe screen with two numbered recipe photos and options to add camera, gallery or PDF pages."
     text: "Scan recipes from photos or PDF pages"
     highlighted-words: "Scan, photos, PDF"
 
-  - media: waytocook_import_recipe_2.jpg
-    alt: "Recipe text review with optional extra instructions and a slider for low, medium or high instruction detail."
-    text: "Choose the detail and add your own instructions"
-    highlighted-words: "detail, instructions"
+  - media: 4_import_url_phone_9_16.jpg
+    crop: { xStart: 0.005, xEnd: 0.995, yStart: 0.04, yEnd: 0.998 }
+    alt: "Import recipe screen with a recipe URL field above the extracted Mushroom risotto ingredients ready to review."
+    text: "Or simply paste a link"
+    highlighted-words: "paste a link"
 
-  - media: waytocook_recipe_title_and_ingredients.jpg
-    alt: "Spaghetti Carbonara with Bacon recipe preview showing an ingredient list, a servings adjuster set to eight and unit settings."
-    text: "Adjust servings and choose your units"
-    highlighted-words: "servings, units"
+  - media: 5_recipie_options_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    alt: "Recipe options with a translation toggle set to Deutsch, an extra instructions field and an instruction detail slider from low to high."
+    text: "Customize using natural language"
+    highlighted-words: "Customize, natural language"
 
-  - media: waytocook_recipe_flow_2.jpg
-    alt: "Saved recipe cooking flow with numbered bacon and onion steps, each displaying its ingredients above the instruction."
-    text: "Follow a clear, numbered cooking flow"
-    highlighted-words: "cooking flow"
+  - media: 6_ingredient_list_phone_9_16.jpg
+    crop: { xStart: 0.005, xEnd: 0.995, yStart: 0.04, yEnd: 0.998 }
+    alt: "Naan Bread ingredient list with a servings adjuster set to four and a units menu."
+    text: "Scale to any number of servings"
+    highlighted-words: "scale, servings"
 
-  - media: waytocook_recipies_main_screen.jpg
-    alt: "WayToCook recipe book with a Bread and pastries collection and saved recipes for spaghetti carbonara, hollandaise and rårakor."
-    text: "Keep your recipes organized in collections"
-    highlighted-words: "recipes, collections"
+  - media: 7_unit_convert2_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    alt: "Recipe units sheet with original, local, metric and imperial options, grams enabled and Australia selected as the local country."
+    text: "Seamlessly convert between units"
+    highlighted-words: "convert, units"
+
+  - media: 8_cooking_flow_quick_edit_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    alt: "Cooking flow step editor for flour and salt with ingredient values and a highlighted instruction being edited."
+    text: "Tap and hold for quick edits"
+    highlighted-words: "quick edits"
+
+  - media: 9_translate_recipe_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    alt: "Language picker with a search field over a list of languages, displayed above a recipe titled Naan-Brot."
+    text: "Translate recipes into any language"
+    highlighted-words: "Translate, any language"
+
+  - preview: 0_waytocook-demo.mp4
+    text: "Never get lost in a recipe again"

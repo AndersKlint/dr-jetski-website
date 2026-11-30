@@ -7,14 +7,18 @@ description: |
   Adjust servings, convert units and organize recipes into collections. Scanning happens on your device; AI generation needs an internet connection. Saved recipes stay on your device and can be used offline.
 projectType: "app"
 supportedPlatforms: ["Android"]
-releaseMaturity: "alpha"
+releaseMaturity: "beta"
 visibility: "public"
-featuredRank: 7
+featuredRank: 3
 editorialOrder: 11
 availability:
-  status: "unavailable"
-  message: "Android is in internal testing, with no public download yet. iOS is planned."
+  status: "available"
+  message: "Available on Google Play for Android. iOS is planned."
 authoringNotes:
   - "Built with Flutter. Linux is a development target, not a public release platform."
   - "Legal pages are the published WayToCook legal documents, copied from the WayToCook repository with only the terms' privacy-policy link rewritten to the site route; synchronize manually when their sources change."
+links:
+  - label: "Get it on Google Play"
+    kind: "store"
+    url: "https://play.google.com/store/apps/details?id=com.drjetski.waytocook"
 ---

@@ -6,7 +6,7 @@ projectType: "app"
 supportedPlatforms: ["Android", "Linux", "Windows", "Web"]
 releaseMaturity: "alpha"
 visibility: "public"
-featuredRank: 4
+featuredRank: 5
 editorialOrder: 4
 availability:
   status: "pending"
