@@ -2,6 +2,18 @@
 
 ## Status
 
+### WayToCook legal pages finalized
+
+The WayToCook legal documents are published versions, not drafts. Both bundled
+copies were replaced from `../WayToCook/docs/legal/`, removing the earlier draft
+notices and dates, and now cover translation, promo codes, voluntary AI-output
+reports, rewarded ads, and optional Sentry crash reporting. The terms' relative
+`privacy-policy.md` link was rewritten to `/projects/waytocook/privacy` so it
+resolves on the website; every other byte matches the sources. Authoring rules
+are updated in [PROJECT-ASSETS.md](PROJECT-ASSETS.md). `make check` passed
+(17 pages). App availability, which still reports Android internal testing, was
+left unchanged. No deployment was performed.
+
 ### WayToCook catalogue addition
 
 Implemented the public WayToCook project page as featured priority 7 after ClipThat!,

@@ -16,5 +16,5 @@ availability:
   message: "Android is in internal testing, with no public download yet. iOS is planned."
 authoringNotes:
   - "Built with Flutter. Linux is a development target, not a public release platform."
-  - "Legal pages are internal-testing drafts copied verbatim from the WayToCook repository; synchronize manually when their sources change."
+  - "Legal pages are the published WayToCook legal documents, copied from the WayToCook repository with only the terms' privacy-policy link rewritten to the site route; synchronize manually when their sources change."
 ---

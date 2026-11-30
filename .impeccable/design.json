@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T18:10:10Z",
+  "title": "Design System: Dr. Jetski Studios",
+  "extensions": {
+    "colorMeta": {
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Workshop Charcoal",
+        "canonical": "#101114",
+        "tonalRamp": ["#0c0d10", "#0f1012", "#101114", "#36373a", "#616264", "#8c8d8e", "#bcbcbd", "#e2e2e3"]
+      },
+      "charcoal-deep": {
+        "role": "neutral",
+        "displayName": "Deep Charcoal",
+        "canonical": "#131519",
+        "tonalRamp": ["#0f1014", "#111317", "#131519", "#393a3e", "#636567", "#8e8f91", "#bdbdbf", "#e3e3e3"]
+      },
+      "charcoal-raised": {
+        "role": "neutral",
+        "displayName": "Raised Charcoal",
+        "canonical": "#191b1f",
+        "tonalRamp": ["#141518", "#17191d", "#191b1f", "#3e3f43", "#67696b", "#919293", "#bfbfc0", "#e3e4e4"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Near White",
+        "canonical": "#f4f4f2",
+        "tonalRamp": ["#bebebd", "#e0e0df", "#f4f4f2", "#f6f6f4", "#f8f8f6", "#fafaf9", "#fcfcfb", "#fefefd"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Cool Gray",
+        "canonical": "#a9adb5",
+        "tonalRamp": ["#84878d", "#9b9fa7", "#a9adb5", "#b7bac1", "#c6c9ce", "#d6d8db", "#e7e8ea", "#f5f5f6"]
+      },
+      "workshop-ember": {
+        "role": "primary",
+        "displayName": "Workshop Ember",
+        "canonical": "#ee7135",
+        "tonalRamp": ["#ba5829", "#db6831", "#ee7135", "#f18855", "#f4a17a", "#f7bb9e", "#fad7c6", "#fdeee7"]
+      },
+      "wake-gray": {
+        "role": "secondary",
+        "displayName": "Wake Gray",
+        "canonical": "#707782",
+        "tonalRamp": ["#575d65", "#676d78", "#707782", "#878d96", "#a1a5ad", "#babec3", "#d7d9dc", "#eeeff0"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Workshop Line",
+        "canonical": "#30343b",
+        "tonalRamp": ["#25292e", "#2c3036", "#30343b", "#51545a", "#76797e", "#9c9ea1", "#c5c6c8", "#e6e7e7"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Project-page titles and feature headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project cards and strong content headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, details, and long-form reading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, maturity, and compact control text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-media",
+        "value": "0 18px 34px rgb(0 0 0 / 0.4)",
+        "purpose": "Anchors the selected gallery item above its neighbors."
+      },
+      {
+        "name": "neighbor-media",
+        "value": "0 12px 24px rgb(0 0 0 / 0.34)",
+        "purpose": "Separates adjacent gallery layers without competing with the selection."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stack-transition",
+        "value": "260ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Moves layered gallery media between bounded selections."
+      },
+      {
+        "name": "state-transition",
+        "value": "150ms ease-in",
+        "purpose": "Quiet border and navigation state changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-header",
+        "value": "22.5rem"
+      },
+      {
+        "name": "single-column-showcase",
+        "value": "46rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Media-first whole-card navigation for a featured project.",
+      "html": "<article class=\"ds-project-card\"><div class=\"ds-project-media\" aria-hidden=\"true\"></div><div class=\"ds-project-body\"><h3><a href=\"#\">Project name</a></h3><p>One useful project capability.</p><small>APP · BETA</small></div></article>",
+      "css": ".ds-project-card { position: relative; background: var(--charcoal-raised, #191b1f); color: var(--text-primary, #f4f4f2); border: 1px solid var(--line, #30343b); border-radius: var(--radius, 14px); overflow: hidden; font-family: var(--font-body, sans-serif); transition: border-color 150ms ease-in; } .ds-project-card:hover, .ds-project-card:focus-within { border-color: var(--text-secondary, #a9adb5); } .ds-project-media { aspect-ratio: 16 / 9; background: var(--charcoal-deep, #131519); border-bottom: 1px solid var(--line, #30343b); } .ds-project-body { padding: 1.25rem 1.25rem 1.5rem; } .ds-project-body h3 { margin: 0 0 0.5rem; font: 750 2.1rem/1.12 var(--font-display, serif); } .ds-project-body a { color: inherit; text-decoration: none; } .ds-project-body a:focus-visible { outline: 3px solid var(--ember, #ee7135); outline-offset: 3px; border-radius: 4px; } .ds-project-body p { color: var(--text-secondary, #a9adb5); } .ds-project-body small { color: var(--text-secondary, #a9adb5); letter-spacing: 0.035em; }"
+    },
+    {
+      "name": "Motion Control",
+      "kind": "button",
+      "refersTo": "motion-control",
+      "description": "A quiet pill control shown only when page motion can be paused.",
+      "html": "<button class=\"ds-motion-control\" type=\"button\">Pause motion</button>",
+      "css": ".ds-motion-control { font: 0.85rem/1.4 var(--font-body, sans-serif); padding: 0.4rem 0.9rem; border: 1px solid var(--line, #30343b); border-radius: 999px; background: transparent; color: var(--text-secondary, #a9adb5); cursor: pointer; } .ds-motion-control:hover { color: var(--ember, #ee7135); border-color: var(--ember, #ee7135); } .ds-motion-control:focus-visible { outline: 3px solid var(--ember, #ee7135); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Navigation",
+      "kind": "nav",
+      "description": "Compact project-page navigation with quiet underlines.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Project\"><a href=\"#\">Back</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: baseline; gap: 1rem; font: 0.9rem/1.6 var(--font-body, sans-serif); } .ds-nav a { color: var(--text-primary, #f4f4f2); text-decoration-color: var(--line, #30343b); text-underline-offset: 0.18em; } .ds-nav a:hover { color: var(--ember, #ee7135); text-decoration-color: currentColor; } .ds-nav a:focus-visible { outline: 3px solid var(--ember, #ee7135); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Download Card",
+      "kind": "card",
+      "refersTo": "download-card",
+      "description": "A compact platform or format card with action aligned after metadata.",
+      "html": "<article class=\"ds-download\"><strong>Linux x86_64</strong><p>Version 1.0 · 42 MB</p><a href=\"#\">Download</a></article>",
+      "css": ".ds-download { display: flex; flex-direction: column; padding: 1rem 1.25rem; background: var(--charcoal-raised, #191b1f); color: var(--text-primary, #f4f4f2); border: 1px solid var(--line, #30343b); border-radius: var(--radius, 14px); font-family: var(--font-body, sans-serif); } .ds-download p { margin: 0.3rem 0 0.85rem; color: var(--text-secondary, #a9adb5); font-size: 0.88rem; } .ds-download a { align-self: flex-start; color: var(--ember, #ee7135); font-weight: 700; text-underline-offset: 0.18em; } .ds-download a:hover { color: var(--text-primary, #f4f4f2); } .ds-download a:focus-visible { outline: 3px solid var(--ember, #ee7135); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Layered Gallery Media",
+      "kind": "custom",
+      "description": "The selected media frame with its restrained edge and soft lift.",
+      "html": "<figure class=\"ds-gallery-media\"><div aria-hidden=\"true\"></div><figcaption>Selected project feature</figcaption></figure>",
+      "css": ".ds-gallery-media { width: min(100%, 38rem); margin: 0; color: var(--text-primary, #f4f4f2); font-family: var(--font-display, serif); } .ds-gallery-media div { aspect-ratio: 16 / 9; background: var(--charcoal-raised, #191b1f); border-radius: 8px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 18px 34px rgb(0 0 0 / 0.4); } .ds-gallery-media figcaption { margin-bottom: 1.5rem; text-align: center; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 750; line-height: 1.12; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Night Workshop",
+    "overview": "Dr. Jetski Studios feels like a focused independent workshop after dark: crisp, restrained, and slightly industrial, with finished software and real media receiving most of the attention. Neutral charcoal surfaces create a quiet stage; expressive display typography, the studio mark, and sparse wake-like movement carry the personality.\n\nThe system is tactile and confident without becoming glossy. Borders, layered media, deliberate focus rings, and small changes in scale provide physical feedback. Reject generic SaaS gloss—especially decorative gradients, glass effects, oversized pills, and dashboard ornament that competes with the projects.",
+    "keyCharacteristics": [
+      "High-contrast neutral surfaces with one warm studio accent.",
+      "Media-first layouts with strong project titles and restrained supporting text.",
+      "Asymmetric desktop composition that collapses into direct mobile reading order.",
+      "Layered depth from tonal surfaces, borders, and selective soft shadows.",
+      "Lightweight interaction that preserves static content and reduced-motion behavior."
+    ],
+    "rules": [
+      {
+        "name": "The Night Workshop Rule",
+        "body": "Keep the interface quiet enough that each project remains the brightest object in the room.",
+        "section": "overview"
+      },
+      {
+        "name": "The Ember Ration Rule",
+        "body": "Workshop Ember marks identity, action, or state; it is not general decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Product Color Rule",
+        "body": "Project colors stay on project-detail pages. The homepage and studio shell remain neutral with Workshop Ember.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Use Bricolage for identity and hierarchy; use Inter for reading and operation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Layer Before Shadow Rule",
+        "body": "Establish hierarchy with surface tone, overlap, scale, and border before adding shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Media Leads Rule",
+        "body": "Controls explain and expose the project; they never become the primary visual event.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do preserve ordinary navigation and useful static content before adding interaction.",
+      "Do use authored project colors only where they remain contrast-safe and project-specific.",
+      "Do preserve natural media proportions and the editorial reading order at every breakpoint.",
+      "Do reserve strong color and motion for meaningful state, identity, and product demonstration."
+    ],
+    "donts": [
+      "Don't add generic SaaS gloss, glass effects, decorative gradients, or dashboard ornament.",
+      "Don't invent store, source, or download actions without a real destination.",
+      "Don't flatten the asymmetrical project catalogue into equal-height cards or forced rows.",
+      "Don't duplicate explanations in labels, captions, and surrounding copy when one clear element is enough."
+    ]
+  }
+}

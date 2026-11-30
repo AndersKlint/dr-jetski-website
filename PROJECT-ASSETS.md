@@ -75,11 +75,14 @@ are defined in [DESIGN.md](DESIGN.md).
 
 ## WayToCook legal pages
 
-Copy `../WayToCook/docs/legal/privacy-policy.md` verbatim to
+Copy `../WayToCook/docs/legal/privacy-policy.md` to
 `src/content/projects/waytocook/privacy.md` and `../WayToCook/docs/legal/terms.md`
-verbatim to `src/content/projects/waytocook/terms-of-service.md`.
-Preserve the internal-testing notices and unresolved draft items. Manually
-synchronize both bundled copies when their sources change; builds must not depend
+to `src/content/projects/waytocook/terms-of-service.md`, preserving all legal text.
+The source files are the published versions, not drafts; do not add draft
+notices or withhold unresolved items. The only permitted divergence from the
+source is the relative `[Privacy Policy](privacy-policy.md)` link in the terms,
+which becomes `/projects/waytocook/privacy` so it resolves on the website.
+Manually synchronize both bundled copies when their sources change; builds must not depend
 on the sibling repository. These support files use the existing legal-page
 collections and routes, not separate project entries.
 
