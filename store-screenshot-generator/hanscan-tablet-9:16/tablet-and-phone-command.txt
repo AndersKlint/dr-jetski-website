@@ -4,7 +4,7 @@
   --background-image ./store-screenshot-generator/hanscan-tablet-9:16/gradient_bkg_alt_2.png \
   --stylized-frame \
   --stylized-text \
-  --output-dir ./store-screenshot-generator/output/hanscan-tablet-alt-2 --text-shadow
+  --output-dir ./store-screenshot-generator/output/hanscan-tablet-alt-2 --use-text-shadow
 
 
 ./store-screenshot-generator/store-screenshot-generator \
@@ -13,4 +13,4 @@
   --background-image ./store-screenshot-generator/hanscan-9-20/gradient_bkg_alt_2.png \
   --stylized-frame \
   --stylized-text \
-  --crop-status-bar 80 --output-dir ./store-screenshot-generator/output/hanscan-phone-alt-2 --text-shadow
+  --crop-status-bar 80 --output-dir ./store-screenshot-generator/output/hanscan-phone-alt-2 --use-text-shadow

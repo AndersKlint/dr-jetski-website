@@ -8,59 +8,59 @@ items:
     height: 1600
     crop: { xStart: 0, xEnd: 1, yStart: 0.14, yEnd: 0.8738 }
     alt: "Silent clip of importing a naan bread recipe from a URL, reviewing the text, generating the recipe, and saving its ingredient list and cooking flow."
-    text: "Turn any recipe into an easy-to-follow cooking flow"
+    text: "Turn any recipe into a clean cooking flow"
     highlighted-words: "any recipe, cooking flow"
 
   - media: 1_cooking_flow_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.06133, yEnd: 0.97852 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.97852 }
     alt: "Naan Bread cooking flow with ingredients and quantities shown above each numbered instruction."
     text: "Ingredients and instructions, together at every step"
     highlighted-words: "Ingredients, instructions"
 
   - media: 2_organize_recipies_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.0504, yEnd: 0.96875 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.96875 }
     alt: "Recipe book with an Italian collection and saved recipes for French Onion Soup, Chocolate Chip Cookies and Naan Bread."
     text: "Keep your recipes organized in collections"
     highlighted-words: "organized, collections"
 
   - media: 3_import_from_image_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.9808 }
     alt: "Import recipe screen with two numbered recipe photos and options to add camera, gallery or PDF pages."
-    text: "Scan recipes from photos or PDF pages"
+    text: "Scan recipes from photos and PDF pages"
     highlighted-words: "Scan, photos, PDF"
 
   - media: 4_import_url_phone_9_16.jpg
-    crop: { xStart: 0.005, xEnd: 0.995, yStart: 0.04, yEnd: 0.998 }
+    crop: { xStart: 0.005, xEnd: 0.995, yStart: 0.05, yEnd: 0.998 }
     alt: "Import recipe screen with a recipe URL field above the extracted Mushroom risotto ingredients ready to review."
     text: "Or simply paste a link"
     highlighted-words: "paste a link"
 
   - media: 5_recipie_options_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.9808 }
     alt: "Recipe options with a translation toggle set to Deutsch, an extra instructions field and an instruction detail slider from low to high."
     text: "Customize using natural language"
     highlighted-words: "Customize, natural language"
 
   - media: 6_ingredient_list_phone_9_16.jpg
-    crop: { xStart: 0.005, xEnd: 0.995, yStart: 0.04, yEnd: 0.998 }
+    crop: { xStart: 0.005, xEnd: 0.995, yStart: 0.05, yEnd: 0.998 }
     alt: "Naan Bread ingredient list with a servings adjuster set to four and a units menu."
     text: "Scale to any number of servings"
     highlighted-words: "scale, servings"
 
   - media: 7_unit_convert2_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.9808 }
     alt: "Recipe units sheet with original, local, metric and imperial options, grams enabled and Australia selected as the local country."
     text: "Seamlessly convert between units"
     highlighted-words: "convert, units"
 
   - media: 8_cooking_flow_quick_edit_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.9808 }
     alt: "Cooking flow step editor for flour and salt with ingredient values and a highlighted instruction being edited."
     text: "Tap and hold for quick edits"
     highlighted-words: "quick edits"
 
   - media: 9_translate_recipe_phone_9_16.jpg
-    crop: { xStart: 0, xEnd: 1, yStart: 0.04, yEnd: 0.9808 }
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.9808 }
     alt: "Language picker with a search field over a list of languages, displayed above a recipe titled Naan-Brot."
     text: "Translate recipes into any language"
     highlighted-words: "Translate, any language"

@@ -1,0 +1,38 @@
+  - media: 1_cooking_flow_phone_9_16.jpg
+    crop: { xStart: 0, xEnd: 1, yStart: 0.05, yEnd: 0.97852 }
+    alt: "Naan Bread cooking flow with ingredients and quantities shown above each numbered instruction."
+    text: "Turn any recipe into a clean cooking flow"
+    highlighted-words: "any recipe, cooking flow"
+
+then 
+
+phone
+
+./store-screenshot-generator/store-screenshot-generator \
+  --project-name waytocook \
+  --image-dir ./store-screenshot-generator/waytocook-9-20 \
+  --background-color B9CAB3 --text-color 294535 --highlighted-text-color 986047 \
+  --stylized-frame \
+  --stylized-text \
+   --output-dir ./store-screenshot-generator/output/waytocook-phone
+
+tablet 
+
+./store-screenshot-generator/store-screenshot-generator \
+  --project-name waytocook \
+  --image-dir ./store-screenshot-generator/waytocook-tablet-9-16 \
+  --background-color B9CAB3 --text-color 294535 --highlighted-text-color 986047 \
+  --stylized-frame --border-radius-mode tablet \
+  --stylized-text \
+   --output-dir ./store-screenshot-generator/output/waytocook-tablet --ignore-crop
+
+
+clean
+
+./store-screenshot-generator/store-screenshot-generator \
+  --project-name waytocook \
+  --image-dir ./store-screenshot-generator/waytocook-9-20 \
+  --no-text-overlay \
+  --stylized-frame \
+   --output-dir ./store-screenshot-generator/output/waytocook-clean
+

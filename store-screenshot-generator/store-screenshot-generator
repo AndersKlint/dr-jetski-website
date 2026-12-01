@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { parseDocument } from 'yaml';
 import { chromium } from 'playwright-core';
 import { parseMediaPresentation } from '../src/projects/mediaPresentation.ts';
+import { formatFeatureHeadline } from '../src/project-detail-view/featureHeadline.ts';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDirectory, '..');
@@ -21,13 +22,17 @@ async function main() {
   const { values } = parseArgs({ options: {
     'project-name': { type: 'string' },
     device: { type: 'string', default: 'phone' },
+    'border-radius-mode': { type: 'string' },
     'background-color': { type: 'string' },
     'background-image': { type: 'string' },
     'highlight-color': { type: 'string' },
+    'text-color': { type: 'string' },
+    'highlighted-text-color': { type: 'string' },
     'image-dir': { type: 'string' },
     'output-dir': { type: 'string' },
     'text-offset': { type: 'string' },
     'crop-status-bar': { type: 'string' },
+    'ignore-crop': { type: 'boolean', default: false },
     padding: { type: 'string' },
     'no-padding': { type: 'boolean', default: false },
     'no-text-overlay': { type: 'boolean', default: false },
@@ -35,7 +40,7 @@ async function main() {
     'stylized-frame': { type: 'boolean', default: false },
     'stylized-text': { type: 'boolean', default: false },
     'text-outline': { type: 'boolean', default: false },
-    'text-shadow': { type: 'boolean', default: false },
+    'use-text-shadow': { type: 'boolean', default: false },
     help: { type: 'boolean' },
   }, allowPositionals: false });
   if (values.help) {
@@ -43,13 +48,17 @@ async function main() {
 
   --project-name <slug>       Required stable project slug
   --device <phone|tablet>    Output device preset; default phone; tablet is always 3840×2160 landscape
+  --border-radius-mode <phone|tablet>  Corner scale; default phone, tablet with --device tablet
   --background-color <hex>    Six hex digits, optionally prefixed with #; default transparent
   --background-image <path>   Fill the canvas with a local image using centered cover sizing
   --highlight-color <hex>     Override YAML accent; six hex digits, optionally prefixed with #; fallback site ember
+  --text-color <hex>          Override caption and stylized-heading text; six hex digits, optionally prefixed with #; default site token and white
+  --highlighted-text-color <hex>  Color media.yaml highlighted-words in stylized headings; six hex digits, optionally prefixed with #
   --image-dir <directory>     Alternate image folder with the same filenames; relative to invocation cwd
   --output-dir <directory>    Output directory relative to invocation cwd
   --text-offset <x,y>         Override every caption's YAML text_offset in CSS pixels
   --crop-status-bar <pixels>  Remove this many source-image pixels from the top; non-negative integer, default 0
+  --ignore-crop               Ignore the crop authored in media.yaml; --crop-status-bar still applies
   --padding <percent>        Minimum image/frame-edge short-edge margin per side; 0 <= percent < 50, default 8
   --no-padding               Set the minimum margin to zero; overrides --padding
   --no-text-overlay          Omit caption text bubbles from every exported image
@@ -57,7 +66,7 @@ async function main() {
   --stylized-frame           Round screenshot corners and add a strong drop shadow, without a border
   --stylized-text            Replace caption bubbles with bold white headings above fitted screenshots
   --text-outline             Add a black outline to caption text and stylized headings
-  --text-shadow              Add a slightly blurred black drop shadow to caption text and stylized headings
+  --use-text-shadow          Add a slightly blurred black drop shadow to caption text and stylized headings
   --help                     Show this help
 
 Default output: store-screenshot-generator/output/<slug>/<original-basename>.png
@@ -96,6 +105,11 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
     throw new Error('--device must be phone or tablet');
   }
   const isTablet = device === 'tablet';
+  const borderRadiusModeInput = values['border-radius-mode'];
+  if (borderRadiusModeInput !== undefined && borderRadiusModeInput !== 'phone' && borderRadiusModeInput !== 'tablet') {
+    throw new Error('--border-radius-mode must be phone or tablet');
+  }
+  const isTabletRadius = (borderRadiusModeInput ?? (isTablet ? 'tablet' : 'phone')) === 'tablet';
   const color = values['background-color'];
   if (color !== undefined && !/^#?[0-9a-fA-F]{6}$/.test(color)) {
     throw new Error('--background-color must contain exactly six hex digits, optionally prefixed with #');
@@ -104,6 +118,17 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
   if (highlightColor !== undefined && !/^#?[0-9a-fA-F]{6}$/.test(highlightColor)) {
     throw new Error('--highlight-color must contain exactly six hex digits, optionally prefixed with #');
   }
+  const textColor = values['text-color'];
+  if (textColor !== undefined && !/^#?[0-9a-fA-F]{6}$/.test(textColor)) {
+    throw new Error('--text-color must contain exactly six hex digits, optionally prefixed with #');
+  }
+  const normalizedTextColor = textColor === undefined ? undefined : `#${textColor.replace(/^#/, '')}`;
+  const highlightedTextColor = values['highlighted-text-color'];
+  if (highlightedTextColor !== undefined && !/^#?[0-9a-fA-F]{6}$/.test(highlightedTextColor)) {
+    throw new Error('--highlighted-text-color must contain exactly six hex digits, optionally prefixed with #');
+  }
+  const normalizedHighlightedTextColor = highlightedTextColor === undefined
+    ? undefined : `#${highlightedTextColor.replace(/^#/, '')}`;
   if (values['image-dir'] === '') throw new Error('--image-dir must not be empty');
   if (values['output-dir'] === '') throw new Error('--output-dir must not be empty');
   if (values['background-image'] !== undefined && !values['background-image'].trim()) {
@@ -162,8 +187,10 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
     const filename = `${basename(source, extname(source))}.png`;
     if (outputs.has(filename.toLowerCase())) throw new Error(`Colliding output basename: ${filename}`);
     outputs.add(filename.toLowerCase());
-    images.push({ filename, source, dataUrl: await loadImageDataUrl(source), crop: item.crop,
-      heading: values['stylized-text'] ? item.featureOverlay?.text : undefined,
+    images.push({ filename, source, dataUrl: await loadImageDataUrl(source), crop: values['ignore-crop'] ? undefined : item.crop,
+      heading: values['stylized-text'] && item.featureOverlay
+        ? formatFeatureHeadline(item.featureOverlay.text,
+          normalizedHighlightedTextColor === undefined ? [] : item.featureOverlay.highlightedWords) : undefined,
       overlay: !values['stylized-text'] && !values['no-text-overlay'] && item.featureOverlay ? {
         ...item.featureOverlay,
         offset: textOffset ?? item.featureOverlay.offset,
@@ -181,11 +208,11 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
   const stylizedSvg = values['stylized-frame']
     ? await readFile(resolve(scriptDirectory, 'stylized-frame.svg'), 'utf8') : undefined;
   const globalCss = await readFile(resolve(root, 'src/site/global.css'), 'utf8');
-  const tokens = ['font-body', 'text-primary', 'ember'].map(name => {
+  const tokens = [...['font-body', 'text-primary', 'ember'].map(name => {
     const match = globalCss.match(new RegExp(`--${name}:\\s*([^;]+);`));
     if (!match) throw new Error(`Missing site token --${name}`);
     return `--${name}:${match[1]};`;
-  }).join('');
+  }), ...(normalizedTextColor === undefined ? [] : [`--text-primary:${normalizedTextColor};`])].join('');
   const fontDirectory = resolve(root, 'node_modules/@fontsource-variable/inter');
   let fontCss = await readFile(resolve(fontDirectory, 'index.css'), 'utf8');
   for (const match of [...fontCss.matchAll(/url\(([^)]+)\)/g)]) {
@@ -225,7 +252,7 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
       const canvas = isTablet ? { width: 3840, height: 2160 }
         : dimensions.width > dimensions.height ? { width: 2560, height: 1440 } : { width: 1440, height: 2560 };
       const imageShortEdge = Math.min(360, 360 * dimensions.height / dimensions.width);
-      const imageCornerRadius = isTablet ? imageShortEdge * 0.015 : Math.min(8, 360 * dimensions.height / dimensions.width / 20);
+      const imageCornerRadius = isTabletRadius ? imageShortEdge * 0.015 : Math.min(8, 360 * dimensions.height / dimensions.width / 20);
       const context = await browser.newContext({ deviceScaleFactor: 1, viewport: canvas });
       try {
         const page = await context.newPage();
@@ -234,7 +261,7 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
           *,*::before,*::after{box-sizing:border-box}
           body{margin:0;background:${color ? `#${color.replace(/^#/, '')}` : 'transparent'};font-family:var(--font-body);line-height:1.6}
           #background-image{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-          #stylized-heading{position:absolute;z-index:2;margin:0;color:#fff;font-weight:900;line-height:1.05;letter-spacing:-0.035em;text-align:center;white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 3px 20px rgb(0 0 0 / 0.12)}
+          #stylized-heading{position:absolute;z-index:2;margin:0;color:${normalizedTextColor ?? '#fff'};font-weight:900;line-height:1.05;letter-spacing:-0.035em;text-align:center;white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere}
           #composition{position:absolute;z-index:1;left:0;top:0;width:360px;height:${360 * dimensions.height / dimensions.width}px}
           #composition>img{display:block;width:100%;height:100%;border-radius:${imageCornerRadius}px}
           #frame{position:absolute;z-index:1;pointer-events:none}
@@ -243,8 +270,8 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
           #frame-screen>img{position:absolute;display:block}
           ${overlayCss}
           ${values['text-outline'] ? '#stylized-heading,.feature-overlay-banner{-webkit-text-stroke:0.06em #000;paint-order:stroke fill}' : ''}
-          ${values['text-shadow'] ? '#stylized-heading,.feature-overlay-banner{text-shadow:0 0.04em 0.08em rgb(0 0 0 / 0.65)}' : ''}` });
-        const compositionBounds = await page.evaluate(async ({ dataUrl, overlay, frameSvg, stylizedSvg, dimensions, backgroundDataUrl, isTablet }) => {
+          ${values['use-text-shadow'] ? '#stylized-heading,.feature-overlay-banner{text-shadow:0 0.04em 0.08em rgb(0 0 0 / 0.65)}' : ''}` });
+        const compositionBounds = await page.evaluate(async ({ dataUrl, overlay, frameSvg, stylizedSvg, dimensions, backgroundDataUrl, isTablet, isTabletRadius }) => {
           if (backgroundDataUrl) {
             const background = document.createElement('img');
             background.id = 'background-image';
@@ -261,7 +288,7 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
           if (stylizedSvg) {
             const svg = new DOMParser().parseFromString(stylizedSvg, 'image/svg+xml').documentElement;
             const imageShortEdge = Math.min(imageWidth, imageHeight);
-            const cornerRadius = isTablet ? imageShortEdge * 0.035
+            const cornerRadius = isTabletRadius ? imageShortEdge * 0.035
               : Math.min(svg.querySelector('rect').rx.baseVal.value, imageWidth / 12, imageHeight / 12);
             if (isTablet) {
               const shadow = svg.querySelector('feDropShadow');
@@ -341,16 +368,25 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
           }
           await document.fonts.ready;
           return bounds;
-        }, { ...image, dataUrl, frameSvg, stylizedSvg, dimensions, backgroundDataUrl, isTablet });
-        await page.evaluate(async ({ canvas, paddingPercentage, compositionBounds, headingText, isTablet }) => {
+        }, { ...image, dataUrl, frameSvg, stylizedSvg, dimensions, backgroundDataUrl, isTablet, isTabletRadius });
+        await page.evaluate(async ({ canvas, paddingPercentage, compositionBounds, headingParts, highlightedTextColor, isTablet }) => {
           const composition = document.querySelector('#composition');
           const shortEdge = Math.min(canvas.width, canvas.height);
           const padding = shortEdge * paddingPercentage / 100;
           let contentTop = padding;
-          if (headingText) {
+          if (headingParts) {
             const heading = document.createElement('h1');
             heading.id = 'stylized-heading';
-            heading.textContent = headingText;
+            for (const part of headingParts) {
+              if (!part.isHighlighted) {
+                heading.append(part.text);
+                continue;
+              }
+              const span = document.createElement('span');
+              span.textContent = part.text;
+              span.style.color = highlightedTextColor;
+              heading.append(span);
+            }
             const headingInset = shortEdge * 0.06;
             const headingTop = shortEdge * (isTablet ? 0.04 : 0.045);
             const headingGap = shortEdge * (isTablet ? 0.035 : 0.04);
@@ -376,7 +412,7 @@ Requires installed Chrome, or CHROME_PATH pointing to its executable.`);
           composition.style.top = `${contentTop + (availableHeight - compositionBounds.height * scale) / 2 - compositionBounds.y * scale}px`;
           composition.style.transformOrigin = 'top left';
           composition.style.transform = `scale(${scale})`;
-        }, { canvas, paddingPercentage, compositionBounds, headingText: image.heading, isTablet });
+        }, { canvas, paddingPercentage, compositionBounds, headingParts: image.heading, highlightedTextColor: normalizedHighlightedTextColor, isTablet });
         const outputPath = resolve(outputDirectory, image.filename);
         await page.screenshot({ path: outputPath, type: 'png', omitBackground: color === undefined,
           clip: { x: 0, y: 0, ...canvas }, scale: 'device' });
